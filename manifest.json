@@ -1,0 +1,7 @@
+{
+  "owner": "pikselkroken",
+  "name": "pixlstash-lmstudio-plugin",
+  "type": "plugin",
+  "runner": "node",
+  "description": "Illustrate your chats with images from a PixlStash server. Exposes a single show_pixlstash_image tool the model can call to render a matching picture inline."
+}
