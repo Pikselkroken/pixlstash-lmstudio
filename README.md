@@ -1,4 +1,4 @@
-# pixlstash-lmstudio-plugin
+# pixlstash-lmstudio
 
 An [LM Studio](https://lmstudio.ai) plugin that illustrates the model's chat
 replies with pictures from a [PixlStash](https://github.com/pikselkroken/pixlstash)
@@ -43,11 +43,11 @@ itself — so this works with roleplay fine-tunes that won't repeat tool results
 
 ### From the LM Studio Hub (end users)
 
-Browse to **pixlstash-lmstudio-plugin** on the [LM Studio Hub](https://lmstudio.ai/hub),
+Browse to **pixlstash-lmstudio** on the [LM Studio Hub](https://lmstudio.ai/hub),
 or pull it via the CLI:
 
 ```bash
-lms clone pikselkroken/pixlstash-lmstudio-plugin
+lms clone pikselkroken/pixlstash-lmstudio
 ```
 
 The plugin will appear in LM Studio's plugin list. Open the plugin's **gear

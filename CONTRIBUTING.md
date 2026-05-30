@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving `pixlstash-lmstudio-plugin`. This file
+Thanks for your interest in improving `pixlstash-lmstudio`. This file
 covers running the plugin from source, the layout of the codebase, and how to
 publish a new version.
 
@@ -18,8 +18,8 @@ zod 3 pin, undici fetch quirks, …), see [CLAUDE.md](CLAUDE.md).
 ## Run from source
 
 ```bash
-git clone https://github.com/pikselkroken/pixlstash-lmstudio-plugin
-cd pixlstash-lmstudio-plugin
+git clone https://github.com/pikselkroken/pixlstash-lmstudio
+cd pixlstash-lmstudio
 npm install
 lms dev   # hot-reload; the plugin appears in LM Studio's plugin list
 ```
@@ -59,7 +59,7 @@ Maintainers can publish a new version to the LM Studio Hub:
 
 ```bash
 lms login
-lms push            # uploads as pikselkroken/pixlstash-lmstudio-plugin
+lms push            # uploads as pikselkroken/pixlstash-lmstudio
 ```
 
 Bump `version` in `package.json` before publishing a meaningful change.
@@ -67,7 +67,7 @@ Bump `version` in `package.json` before publishing a meaningful change.
 ## Reporting issues
 
 Please file bugs and feature requests at the
-[issue tracker](https://github.com/pikselkroken/pixlstash-lmstudio-plugin/issues).
+[issue tracker](https://github.com/pikselkroken/pixlstash-lmstudio/issues).
 Useful info to include:
 
 - LM Studio version and the model you had loaded.

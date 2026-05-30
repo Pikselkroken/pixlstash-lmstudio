@@ -1,5 +1,5 @@
 {
-  "name": "pixlstash-lmstudio-plugin",
+  "name": "pixlstash-lmstudio",
   "version": "0.1.0",
   "description": "LM Studio plugin that illustrates the model's roleplay replies with images from a PixlStash server. The model decides when to call show_pixlstash_image; the plugin runs the semantic search and renders the picture inline.",
   "keywords": [
@@ -19,11 +19,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pikselkroken/pixlstash-lmstudio-plugin"
+    "url": "https://github.com/pikselkroken/pixlstash-lmstudio"
   },
-  "homepage": "https://github.com/pikselkroken/pixlstash-lmstudio-plugin",
+  "homepage": "https://github.com/pikselkroken/pixlstash-lmstudio",
   "bugs": {
-    "url": "https://github.com/pikselkroken/pixlstash-lmstudio-plugin/issues"
+    "url": "https://github.com/pikselkroken/pixlstash-lmstudio/issues"
   },
   "dependencies": {
     "@lmstudio/sdk": "^1.5.0",
