@@ -53,16 +53,60 @@ npm run build       # emit dist/  (used by package.json `main`)
 lms dev             # hot-reload dev server
 ```
 
-## Publishing
+## Releasing a new version
 
-Maintainers can publish a new version to the LM Studio Hub:
+The plugin is distributed through the [LM Studio Hub](https://lmstudio.ai/hub)
+under `pikselkroken/pixlstash-lmstudio` (set in [`manifest.json`](manifest.json)).
+End users install it from the Hub (either from inside LM Studio's plugin
+browser, or with `lms clone pikselkroken/pixlstash-lmstudio` on the CLI).
+
+### Pre-flight checks
 
 ```bash
-lms login
+npm run typecheck   # tsc --noEmit
+npm run build       # tsc → dist/
+lms dev             # smoke-test in LM Studio: load a model, run one turn
+```
+
+If anything in `src/` changed, bump `version` in `package.json` per
+[semver](https://semver.org/) — patch for fixes, minor for features, major for
+breaking config/behaviour changes.
+
+### Publish
+
+`lms push` uploads the **current folder** to the Hub as a new revision (the
+first push creates the artifact; later pushes add revisions). To keep the
+upload tidy, scrub dev artifacts first:
+
+```bash
+npm run clean       # removes dist/ and .lmstudio/ (keeps node_modules)
+lms login           # one-time (or after the session expires)
 lms push            # uploads as pikselkroken/pixlstash-lmstudio
 ```
 
-Bump `version` in `package.json` before publishing a meaningful change.
+`node_modules/` is left alone so you can keep working; the LM Studio Hub
+bundles your plugin from `src/` on install, so users don't need our
+`node_modules/`.
+
+Optional flags worth knowing:
+
+- `lms push --private` — first publish only; marks the artifact private.
+- `lms push --write-revision` — writes the new revision number back into
+  `manifest.json` so it lands in git.
+- `lms push --description "…"` — overrides the manifest description for the
+  Hub listing.
+
+### After publishing
+
+Verify the published version actually works for a fresh install:
+
+```bash
+cd /tmp && lms clone pikselkroken/pixlstash-lmstudio
+```
+
+…then open LM Studio and confirm the plugin loads and runs a turn end-to-end.
+If something is missing (e.g. dependencies didn't bundle), fix it locally,
+bump the patch version, and re-publish.
 
 ## Reporting issues
 
