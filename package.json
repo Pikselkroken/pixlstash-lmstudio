@@ -1,6 +1,6 @@
 {
   "name": "pixlstash-lmstudio",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "LM Studio plugin that illustrates the model's roleplay replies with images from a PixlStash server. The model decides when to call show_pixlstash_image; the plugin runs the semantic search and renders the picture inline.",
   "keywords": [
     "lmstudio",
