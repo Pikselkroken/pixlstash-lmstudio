@@ -12,8 +12,10 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dev": "tsx scripts/dev.ts",
     "clean": "rm -rf dist .lmstudio"
   },
   "author": "Gaute Lindkvist <lindkvis@gmail.com>",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.13.1",
+    "tsx": "^4.22.3",
     "typescript": "^5.7.2"
   }
 }

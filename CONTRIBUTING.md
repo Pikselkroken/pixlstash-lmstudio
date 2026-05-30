@@ -48,10 +48,28 @@ rationale (and the dead-ends we tried before landing here).
 ## Commands
 
 ```bash
-npm run typecheck   # tsc --noEmit
-npm run build       # emit dist/  (used by package.json `main`)
+npm run typecheck   # tsc --noEmit, covers src/ and test/
+npm test            # node --import tsx --test test/*.test.ts
+npm run build       # tsc -p tsconfig.build.json → dist/
 lms dev             # hot-reload dev server
 ```
+
+## Tests
+
+The pure helpers (`describeError`, `downscale`, `collectUsedIds`,
+`makeLeadingNoiseStripper`) have unit tests under [`test/`](test/) using Node's
+built-in test runner (`node:test` + `node:assert/strict`), with
+[`tsx`](https://tsx.is/) as a loader so the suite runs `.ts` directly with no
+build step:
+
+```bash
+npm test
+```
+
+The wider PixlStash HTTP path (`fetchImageMarkdown`, `resolveScopeId`) isn't
+unit-tested — it needs `lms dev` against a real PixlStash to exercise the
+network/file/jimp pipeline end-to-end. If you add a non-trivial branch to those
+functions, smoke-test it manually with `lms dev` before opening a PR.
 
 ## Releasing a new version
 

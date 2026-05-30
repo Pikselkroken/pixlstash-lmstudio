@@ -54,7 +54,7 @@ export async function fetchImageMarkdown(
   const params = await buildSearchParams(ctl, baseUrl, fetchOpts, query);
 
   const searchRes = await fetch(`${baseUrl}/api/v1/pictures/search?${params}`, fetchOpts);
-  if (!searchRes.ok) throw new Error(`search HTTP ${searchRes.status}`);
+  if (!searchRes.ok) throw pixlstashHttpError("search", searchRes.status);
   const results = (await searchRes.json()) as PictureHit[];
   const fresh = results.filter(
     (r) => RENDERABLE.has(r.format.toLowerCase()) && !usedIds.has(r.id),
@@ -73,7 +73,7 @@ export async function fetchImageMarkdown(
     ? `${baseUrl}/api/v1/pictures/thumbnails/${pick.id}.webp`
     : `${baseUrl}/api/v1/pictures/${pick.id}.${ext}`;
   const imgRes = await fetch(imgUrl, fetchOpts);
-  if (!imgRes.ok) throw new Error(`image fetch HTTP ${imgRes.status} — ${imgUrl}`);
+  if (!imgRes.ok) throw pixlstashHttpError(`image fetch (${imgUrl})`, imgRes.status);
   const bytes = Buffer.from(await imgRes.arrayBuffer());
 
   const resized = await downscale(bytes, ext, cfg.get("maxImageHeight"));
@@ -90,6 +90,26 @@ export function describeError(err: unknown): string {
   return err instanceof Error && err.cause
     ? `${err.message} — ${String(err.cause)}`
     : String(err);
+}
+
+const HTTP_HINTS: Record<number, string> = {
+  401: "The READ token is missing or invalid — re-enter it in the plugin's gear-icon settings.",
+  403: "The token doesn't have access to this resource. Check its scope in PixlStash → User Settings → Tokens.",
+  404: "Endpoint not found — double-check the PixlStash base URL in the plugin's gear-icon settings.",
+};
+
+/**
+ * Wrap a non-OK PixlStash response in an actionable Error. The message
+ * surfaces in the tool-result block, so the user sees *what to fix* (re-enter
+ * the token, check the URL, …) instead of just "HTTP 401".
+ */
+export function pixlstashHttpError(what: string, status: number): Error {
+  const hint =
+    HTTP_HINTS[status] ??
+    (status >= 500 && status < 600
+      ? "PixlStash returned a server error; try again in a moment."
+      : "");
+  return new Error(`PixlStash ${what} failed (HTTP ${status})${hint ? `. ${hint}` : ""}`);
 }
 
 // ---------------------------------------------------------------- internals --
@@ -139,8 +159,9 @@ async function buildSearchParams(
 /**
  * Downscale a PNG/JPEG taller than `maxHeight`, preserving aspect ratio. Other
  * formats, `maxHeight <= 0`, and decode errors fall back to the original bytes.
+ * Exported for testing.
  */
-async function downscale(bytes: Buffer, ext: string, maxHeight: number): Promise<Buffer> {
+export async function downscale(bytes: Buffer, ext: string, maxHeight: number): Promise<Buffer> {
   if (maxHeight <= 0 || !/^(png|jpe?g)$/i.test(ext)) return bytes;
   try {
     const image = await Jimp.read(bytes);
@@ -177,7 +198,7 @@ async function resolveScopeId(
   if (cached !== undefined) return cached;
   try {
     const res = await fetch(`${baseUrl}/api/v1/${listPath}`, fetchOpts);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw pixlstashHttpError(`${listPath} lookup`, res.status);
     const items = (await res.json()) as Array<{ id: number; name?: string }>;
     const match = items.find((it) => (it.name ?? "").trim().toLowerCase() === wanted);
     if (match) {
